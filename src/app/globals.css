@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+/*
+ * Die App ist ausschließlich für das Handy gedacht.
+ * --bottom-nav: Höhe einer unten fixierten Navigation (Admin-Tableiste), sonst 0.
+ * --action-pad: unterer Innenabstand von Aktionsleisten (Home-Indikator beim iPhone).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: light;
+  --bottom-nav: 0px;
+  --action-pad: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-stone-50 text-stone-900 antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Sichtbarer Fokus für Tastaturbedienung */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-stone-900;
+}
+
+/* Abstand zu Notch / Statusleiste und Home-Indikator */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Unten fixierte Aktionsleiste (Auswahl bestätigen, Speichern …) */
+@utility action-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--bottom-nav);
+  z-index: 20;
+  padding-top: 0.75rem;
+  padding-bottom: var(--action-pad);
+}
+
+/* Waagerechte Wischleiste ohne sichtbaren Scrollbalken */
+@utility scroll-strip {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media print {
+  body {
+    @apply bg-white;
+  }
 }

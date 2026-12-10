@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Erzeugter Code und Netlify-Ausgabe
+    "src/generated/**",
+    ".netlify/**",
   ]),
 ]);
 
