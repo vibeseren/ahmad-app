@@ -141,3 +141,17 @@ export function FlashNotice({ tone, text }: { tone: AlertTone; text: string }) {
   }, []);
   return <Alert tone={tone} title={text} />;
 }
+
+/** Scrollt eine Wischleiste so, dass der ausgewählte Eintrag sichtbar ist. */
+export function ScrollSelectedIntoView({ stripId, selectedKey }: { stripId: string; selectedKey: string }) {
+  useEffect(() => {
+    const strip = document.getElementById(stripId);
+    const chip = strip?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!strip || !chip) return;
+    const visible =
+      chip.offsetLeft >= strip.scrollLeft &&
+      chip.offsetLeft + chip.offsetWidth <= strip.scrollLeft + strip.clientWidth;
+    if (!visible) strip.scrollLeft = chip.offsetLeft - 16;
+  }, [stripId, selectedKey]);
+  return null;
+}

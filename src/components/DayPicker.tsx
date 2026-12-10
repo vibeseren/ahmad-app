@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { PublicDay } from "@/lib/schedule";
 import { type DateKey, type SlotKey, formatDayLong, parseDate, relativeDay, slotTime } from "@/lib/time";
+import { ScrollSelectedIntoView } from "./client";
 import { StepTitle } from "./ui";
 
 type Props = {
@@ -47,7 +48,7 @@ export function DayPicker({
         <StepTitle step={numbered ? 1 : undefined}>
           <span id="schritt-tag">Tag wählen</span>
         </StepTitle>
-        <ul className="scroll-strip -mx-4 flex scroll-px-4 gap-2 px-4 pb-1">
+        <ul id="tage" className="scroll-strip -mx-4 flex scroll-px-4 gap-2 px-4 pb-1">
           {days.map((day) => {
             const date = parseDate(day.date);
             const active = day.date === selected.date;
@@ -86,6 +87,7 @@ export function DayPicker({
             );
           })}
         </ul>
+        <ScrollSelectedIntoView stripId="tage" selectedKey={selected.date} />
       </section>
 
       <section aria-labelledby="schritt-zeit">
