@@ -75,7 +75,7 @@ Alles geht im Browser. Voraussetzung: Der Code liegt auf GitHub (Repository `ahm
    | `ADMIN_PASSWORD` | dein Passwort für den Admin-Bereich |
 
 4. **Deploy** klicken. Nach 2–3 Minuten ist die App online. Unter **Project configuration →
-   Change project name** z. B. `friseur-eren` wählen → `https://friseur-eren.netlify.app`.
+   Change project name** z. B. `achicutz` wählen → `https://achicutz.netlify.app`.
 
 Die Datenbank-Tabellen legt Netlify beim Veröffentlichen automatisch an.
 
@@ -101,7 +101,7 @@ In [`src/lib/config.ts`](src/lib/config.ts):
 
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
-| `SHOP_NAME` | „Friseur Eren“ | Name in der App und auf dem QR-Aushang |
+| `SHOP_NAME` | „Achi Cutz“ | Name in der App und auf dem QR-Aushang |
 | `IMPRESSUM_URL`, `DATENSCHUTZ_URL` | leer | Links unten auf der Kundenseite (in Deutschland Pflicht) |
 | `SLOT_MINUTES` | 60 | Dauer eines Termins |
 | `BOOKING_LEAD_MINUTES` | 60 | So kurzfristig können Kunden höchstens buchen |

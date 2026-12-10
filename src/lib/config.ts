@@ -2,7 +2,7 @@
 // (auf GitHub pushen – Netlify baut automatisch).
 
 /** Name, der in der App und auf dem QR-Aushang angezeigt wird. */
-export const SHOP_NAME = "Friseur Eren";
+export const SHOP_NAME = "Achi Cutz";
 
 /**
  * Links zu Impressum und Datenschutzerklärung (in Deutschland Pflicht für

@@ -40,7 +40,7 @@ async function QrCode() {
         <div className="print:hidden">
           <Alert tone="warning" title="Das ist die Test-Version">
             Der QR-Code zeigt auf <strong>{url}</strong>. Öffne diese Seite in der Online-Version
-            (z. B. https://friseur-eren.netlify.app/admin/qr), dann stimmt der QR-Code automatisch.
+            (https://achicutz.netlify.app/admin/qr), dann stimmt der QR-Code automatisch.
           </Alert>
         </div>
       )}
