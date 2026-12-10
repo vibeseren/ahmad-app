@@ -60,8 +60,8 @@ export function ConfirmSubmit({
     );
   }
   return (
-    <div className="w-full space-y-3 rounded-2xl border border-rose-200 bg-rose-50 p-4">
-      <p className="text-base font-medium text-rose-950">{question}</p>
+    <div className="w-full space-y-3 rounded-2xl border border-rose-400/40 bg-rose-400/10 p-4">
+      <p className="text-base font-medium text-rose-100">{question}</p>
       <div className="grid grid-cols-2 gap-2">
         <SubmitButton variant="danger" pendingText="Bitte warten …">
           {confirmLabel}
@@ -90,7 +90,7 @@ export function CopyLink({ url, label = "Link kopieren" }: { url: string; label?
 
   return (
     <button type="button" onClick={copy} className={buttonClass("secondary")}>
-      {copied ? <CheckIcon className="size-5 text-emerald-600" /> : <LinkIcon className="size-5" />}
+      {copied ? <CheckIcon className="size-5 text-emerald-400" /> : <LinkIcon className="size-5" />}
       {copied ? "Kopiert" : label}
     </button>
   );

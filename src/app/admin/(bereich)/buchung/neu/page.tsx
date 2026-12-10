@@ -33,8 +33,8 @@ async function NewBooking({ searchParams }: Pick<PageProps<"/admin/buchung/neu">
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold">Termin eintragen</h1>
-        <p className="mt-1 text-lg text-stone-700">{formatSlotLong(termin)}</p>
-        <p className="mt-1 text-base text-stone-500">
+        <p className="mt-1 text-lg text-muted">{formatSlotLong(termin)}</p>
+        <p className="mt-1 text-base text-subtle">
           Z. B. wenn jemand anruft. Der Termin ist sofort bestätigt.
         </p>
       </div>

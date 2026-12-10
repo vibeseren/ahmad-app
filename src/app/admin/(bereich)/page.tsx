@@ -74,22 +74,22 @@ async function Overview({ searchParams }: Pick<Props, "searchParams">) {
           Neue Anfragen
         </SectionTitle>
         {requests.length === 0 ? (
-          <p className="rounded-3xl border border-dashed border-stone-300 bg-white px-4 py-5 text-center text-base text-stone-500">
+          <p className="rounded-3xl border border-dashed border-line-strong bg-card px-4 py-5 text-center text-base text-subtle">
             Keine neuen Anfragen.
           </p>
         ) : (
           <ul className="space-y-3">
             {requests.map((b) => (
               <li key={b.id}>
-                <Card className="space-y-3 border-amber-300 p-4">
+                <Card className="space-y-3 border-gold/50 p-4">
                   <Link href={`/admin/buchung/${b.id}`} className="block">
                     <span className="block truncate text-xl font-semibold">{b.name}</span>
-                    <span className="block text-lg text-stone-700">{formatSlotShort(b.slotStart)} Uhr</span>
+                    <span className="block text-lg text-muted">{formatSlotShort(b.slotStart)} Uhr</span>
                   </Link>
                   {b.phone && (
                     <a
                       href={`tel:${b.phone.replace(/[^\d+]/g, "")}`}
-                      className="inline-flex items-center gap-2 text-base font-medium text-stone-700"
+                      className="inline-flex items-center gap-2 text-base font-medium text-muted"
                     >
                       <PhoneIcon className="size-5" /> {b.phone}
                     </a>
@@ -106,7 +106,7 @@ async function Overview({ searchParams }: Pick<Props, "searchParams">) {
         <SectionTitle>Kalender</SectionTitle>
         <WeekNav week={week} currentWeek={currentWeek} href={(w: WeekKey) => `/admin?kw=${w}${viewParam}`} />
 
-        <div className="grid grid-cols-2 rounded-2xl bg-stone-200/70 p-1 text-base font-medium" role="tablist">
+        <div className="grid grid-cols-2 rounded-2xl bg-raised p-1 text-base font-medium" role="tablist">
           {(["tag", "liste"] as const).map((v) => (
             <Link
               key={v}
@@ -114,7 +114,7 @@ async function Overview({ searchParams }: Pick<Props, "searchParams">) {
               scroll={false}
               role="tab"
               aria-selected={view === v}
-              className={`rounded-xl py-2.5 text-center ${view === v ? "bg-white shadow-sm" : "text-stone-600"}`}
+              className={`rounded-xl py-2.5 text-center ${view === v ? "bg-line-strong text-ink" : "text-muted"}`}
             >
               {v === "tag" ? "Tag" : "Ganze Woche"}
             </Link>
@@ -143,7 +143,7 @@ async function BookingList({ week, back }: { week: WeekKey; back: string }) {
 
   if (bookings.length === 0) {
     return (
-      <p className="rounded-3xl border border-dashed border-stone-300 bg-white px-4 py-8 text-center text-base text-stone-500">
+      <p className="rounded-3xl border border-dashed border-line-strong bg-card px-4 py-8 text-center text-base text-subtle">
         Keine Termine in dieser Woche.
       </p>
     );
@@ -156,8 +156,8 @@ async function BookingList({ week, back }: { week: WeekKey; back: string }) {
         .filter((d) => d.items.length > 0)
         .map((d) => (
           <div key={d.date}>
-            <h3 className="mb-2 text-base font-semibold text-stone-600">{formatDayLong(d.date)}</h3>
-            <ul className="divide-y divide-stone-100 overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
+            <h3 className="mb-2 text-base font-semibold text-muted">{formatDayLong(d.date)}</h3>
+            <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card">
               {d.items.map((b) => (
                 <BookingRow
                   key={b.id}

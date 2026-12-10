@@ -38,9 +38,9 @@ export function WeekNav({
       </Link>
       <div className="min-w-0 flex-1 text-center">
         <p className="text-lg font-semibold">{formatWeekShort(week)}</p>
-        <p className="text-sm text-stone-500">{formatWeekRange(week)}</p>
+        <p className="text-sm text-subtle">{formatWeekRange(week)}</p>
         {week !== currentWeek && (
-          <Link href={href(currentWeek)} className="text-sm font-medium text-stone-700 underline">
+          <Link href={href(currentWeek)} className="text-sm font-medium text-muted underline">
             zur aktuellen Woche
           </Link>
         )}
@@ -127,7 +127,7 @@ export function BookingRow({
         <span className="min-w-0">
           <span className="block truncate text-lg font-medium">{booking.name}</span>
           <StatusBadge status={booking.status} />
-          {note && <span className="mt-0.5 block text-sm text-rose-700">{note}</span>}
+          {note && <span className="mt-0.5 block text-sm text-rose-300">{note}</span>}
         </span>
       </Link>
       {booking.status === "REQUESTED" && !past && (
@@ -167,21 +167,23 @@ export function DayTabs({
                 aria-label={`${date.toFormat("cccc, d. MMMM")}${booked ? `, ${booked} Termine` : ""}`}
                 className={`relative flex h-16 flex-col items-center justify-center rounded-2xl border text-center ${
                   active
-                    ? "border-stone-900 bg-stone-900 text-white"
+                    ? "border-gold bg-gold text-on-gold"
                     : closed
-                      ? "border-transparent bg-stone-100 text-stone-400"
-                      : "border-stone-200 bg-white text-stone-900"
-                } ${day.date === today && !active ? "ring-2 ring-stone-900/30" : ""}`}
+                      ? "border-transparent bg-raised/50 text-faint"
+                      : "border-line bg-card text-ink"
+                } ${day.date === today && !active ? "ring-2 ring-gold/40" : ""}`}
               >
                 <span className="text-[11px] font-semibold uppercase">{date.toFormat("ccc")}</span>
                 <span className="text-lg leading-tight font-bold tabular-nums">{date.toFormat("d")}</span>
                 <span
-                  className={`h-3 text-[11px] leading-none tabular-nums ${active ? "text-stone-300" : "text-stone-500"}`}
+                  className={`h-3 text-[11px] leading-none tabular-nums ${active ? "text-on-gold/70" : "text-subtle"}`}
                 >
                   {closed ? "–" : booked > 0 ? booked : ""}
                 </span>
                 {hasRequest && (
-                  <span className="absolute top-1 right-1 size-2.5 rounded-full bg-amber-400 ring-2 ring-white" />
+                  <span
+                    className={`absolute top-1 right-1 size-2.5 rounded-full ring-2 ${active ? "bg-on-gold ring-gold" : "bg-gold ring-page"}`}
+                  />
                 )}
               </Link>
             </li>
@@ -196,9 +198,9 @@ export function DayTabs({
 export function DaySchedule({ day, today, back }: { day: AdminDay; today: DateKey; back: string }) {
   if (day.slots.length === 0) {
     return (
-      <div className="rounded-3xl border border-dashed border-stone-300 bg-white px-5 py-8 text-center text-base text-stone-500">
+      <div className="rounded-3xl border border-dashed border-line-strong bg-card px-5 py-8 text-center text-base text-subtle">
         <p>An diesem Tag sind keine Arbeitszeiten eingetragen.</p>
-        <Link href="/admin/verfuegbarkeit" className="mt-2 inline-block font-semibold text-stone-800 underline">
+        <Link href="/admin/verfuegbarkeit" className="mt-2 inline-block font-semibold text-ink underline">
           Arbeitszeiten eintragen
         </Link>
       </div>
@@ -208,9 +210,9 @@ export function DaySchedule({ day, today, back }: { day: AdminDay; today: DateKe
   return (
     <div>
       {relativeDay(day.date, today) && (
-        <p className="mb-2 text-sm font-semibold text-stone-500 uppercase">{relativeDay(day.date, today)}</p>
+        <p className="mb-2 text-sm font-semibold text-subtle uppercase">{relativeDay(day.date, today)}</p>
       )}
-      <ul className="divide-y divide-stone-100 overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
+      <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card">
         {day.slots.map((s) => {
           if (s.booking) {
             return (
@@ -226,7 +228,7 @@ export function DaySchedule({ day, today, back }: { day: AdminDay; today: DateKe
           }
           if (s.past || s.blocked) {
             return (
-              <li key={s.slot} className="flex items-center gap-3 px-3 py-3 text-stone-400">
+              <li key={s.slot} className="flex items-center gap-3 px-3 py-3 text-faint">
                 <span className="h-12 w-1.5 shrink-0" aria-hidden="true" />
                 <span className="w-14 shrink-0 text-lg tabular-nums">{slotTime(s.slot)}</span>
                 <span className="text-base">{s.blocked ? "überschneidet sich" : "vorbei"}</span>
@@ -238,12 +240,12 @@ export function DaySchedule({ day, today, back }: { day: AdminDay; today: DateKe
               <Link
                 href={`/admin/buchung/neu?termin=${s.slot}`}
                 prefetch={false}
-                className="flex items-center gap-3 px-3 py-3 active:bg-stone-50"
+                className="flex items-center gap-3 px-3 py-3 active:bg-raised"
               >
-                <span className="h-12 w-1.5 shrink-0 rounded-full bg-stone-200" aria-hidden="true" />
-                <span className="w-14 shrink-0 text-lg tabular-nums text-stone-600">{slotTime(s.slot)}</span>
-                <span className="text-base text-emerald-700">Frei</span>
-                <span className="ml-auto flex items-center gap-1 text-base font-medium text-stone-700">
+                <span className="h-12 w-1.5 shrink-0 rounded-full bg-line-strong" aria-hidden="true" />
+                <span className="w-14 shrink-0 text-lg tabular-nums text-muted">{slotTime(s.slot)}</span>
+                <span className="text-base text-emerald-400">Frei</span>
+                <span className="ml-auto flex items-center gap-1 text-base font-medium text-gold">
                   <PlusIcon className="size-5" /> Eintragen
                 </span>
               </Link>

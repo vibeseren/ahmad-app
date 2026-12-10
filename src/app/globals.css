@@ -4,6 +4,21 @@
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
+
+  /* Farben aus dem Logo: warmes Schwarz und Gold */
+  --color-page: #0f0d0b; /* Seitenhintergrund */
+  --color-card: #1a1714; /* Karten */
+  --color-raised: #25211d; /* Eingabefelder, Chips */
+  --color-line: #36302a; /* Rahmen */
+  --color-line-strong: #574e44;
+  --color-ink: #f7f2ea; /* Text */
+  --color-muted: #c4baab; /* Nebentext */
+  --color-subtle: #948a7c; /* Hinweise */
+  --color-faint: #6a6155; /* belegt / deaktiviert */
+  --color-gold: #dcaa55; /* Hauptfarbe (Buttons, Auswahl) */
+  --color-gold-light: #efc979;
+  --color-gold-dark: #b98a3c;
+  --color-on-gold: #17120b; /* Text auf Gold */
 }
 
 /*
@@ -12,19 +27,19 @@
  * --action-pad: unterer Innenabstand von Aktionsleisten (Home-Indikator beim iPhone).
  */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --bottom-nav: 0px;
   --action-pad: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 body {
-  @apply bg-stone-50 text-stone-900 antialiased;
+  @apply bg-page text-ink antialiased;
   -webkit-tap-highlight-color: transparent;
 }
 
 /* Sichtbarer Fokus für Tastaturbedienung */
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-stone-900;
+  @apply outline-2 outline-offset-2 outline-gold;
 }
 
 /* Abstand zu Notch / Statusleiste und Home-Indikator */
@@ -56,7 +71,10 @@ body {
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
   body {
-    @apply bg-white;
+    @apply bg-white text-black;
   }
 }

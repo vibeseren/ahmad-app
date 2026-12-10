@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { LogoutIcon, ScissorsIcon } from "@/components/icons";
+import { LogoutIcon } from "@/components/icons";
+import { Logo } from "@/components/Logo";
 import { SHOP_NAME } from "@/lib/config";
 import { logoutAction } from "../actions";
 import { AdminNav, AdminTabBar } from "./AdminNav";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: { default: "Verwaltung", template: `%s · Verwaltung · ${SHOP_NAME}` },
   robots: { index: false, follow: false },
   manifest: "/verwaltung.webmanifest",
-  appleWebApp: { capable: true, title: "Verwaltung", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Verwaltung", statusBarStyle: "black-translucent" },
 };
 
 // Höhe der Tableiste (h-16) inkl. Home-Indikator; Aktionsleisten sitzen darüber.
@@ -22,18 +23,16 @@ const shellStyle = {
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex flex-1 flex-col" style={shellStyle}>
-      <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/95 pt-safe backdrop-blur print:hidden">
+      <header className="sticky top-0 z-10 border-b border-line bg-page/95 pt-safe backdrop-blur print:hidden">
         <div className="mx-auto flex h-14 max-w-md items-center gap-3 px-4">
           <Link href="/admin" className="flex min-w-0 items-center gap-2 text-lg font-semibold">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-stone-900 text-white">
-              <ScissorsIcon className="size-4" />
-            </span>
+            <Logo size={36} className="ring-1 ring-gold/60" />
             <span className="truncate">{SHOP_NAME}</span>
           </Link>
           <form action={logoutAction} className="ml-auto">
             <button
               type="submit"
-              className="flex h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-medium text-stone-600 active:bg-stone-100"
+              className="flex h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-medium text-muted active:bg-raised"
             >
               <LogoutIcon className="size-4" />
               Abmelden

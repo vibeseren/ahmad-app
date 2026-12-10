@@ -43,7 +43,7 @@ async function BookingDetail({ params, searchParams }: Props) {
 
   return (
     <div className="space-y-5">
-      <Link href={calendarHref} className="inline-flex items-center gap-1 text-base text-stone-600">
+      <Link href={calendarHref} className="inline-flex items-center gap-1 text-base text-muted">
         <ChevronLeftIcon className="size-5" /> Zum Kalender
       </Link>
 
@@ -53,7 +53,7 @@ async function BookingDetail({ params, searchParams }: Props) {
         <div className="space-y-2">
           <StatusBadge status={booking.status} />
           <h1 className="text-2xl font-bold">{booking.name}</h1>
-          <p className="text-lg text-stone-700">{formatSlotLong(booking.slotStart)}</p>
+          <p className="text-lg text-muted">{formatSlotLong(booking.slotStart)}</p>
         </div>
 
         {booking.status === "PROPOSED" && (
@@ -106,7 +106,7 @@ async function BookingDetail({ params, searchParams }: Props) {
       {active && (
         <Card className="space-y-3 p-5">
           <h2 className="text-lg font-semibold">Link für den Kunden</h2>
-          <p className="text-base text-stone-600">
+          <p className="text-base text-muted">
             Darüber sieht der Kunde, ob sein Termin bestätigt ist. Es gibt keine automatischen
             Nachrichten – schick ihm den Link z. B. per WhatsApp.
           </p>

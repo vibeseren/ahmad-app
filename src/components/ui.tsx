@@ -15,12 +15,12 @@ const BUTTON_SIZES = {
 } as const;
 
 const BUTTON_VARIANTS = {
-  primary: "bg-stone-900 text-white active:bg-stone-700",
-  secondary: "bg-white text-stone-900 ring-1 ring-inset ring-stone-300 active:bg-stone-100",
+  primary: "bg-gold text-on-gold active:bg-gold-dark",
+  secondary: "bg-raised text-ink ring-1 ring-inset ring-line-strong active:bg-line",
   success: "bg-emerald-600 text-white active:bg-emerald-700",
   danger: "bg-rose-600 text-white active:bg-rose-700",
-  dangerOutline: "bg-white text-rose-700 ring-1 ring-inset ring-rose-300 active:bg-rose-50",
-  ghost: "text-stone-600 active:bg-stone-200/60",
+  dangerOutline: "bg-transparent text-rose-300 ring-1 ring-inset ring-rose-400/50 active:bg-rose-400/10",
+  ghost: "text-muted active:bg-raised",
 } as const;
 
 export type ButtonVariant = keyof typeof BUTTON_VARIANTS;
@@ -44,7 +44,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={`rounded-3xl border border-stone-200 bg-white shadow-sm ${className}`}>
+    <div className={`rounded-3xl border border-line bg-card ${className}`}>
       {children}
     </div>
   );
@@ -55,7 +55,7 @@ export function StepTitle({ step, children }: { step?: number; children: React.R
   return (
     <h2 className="mb-3 flex items-center gap-2.5 text-lg font-semibold">
       {step && (
-        <span className="grid size-7 place-items-center rounded-full bg-stone-900 text-sm text-white">
+        <span className="grid size-7 place-items-center rounded-full bg-gold text-sm text-on-gold">
           {step}
         </span>
       )}
@@ -67,8 +67,8 @@ export function StepTitle({ step, children }: { step?: number; children: React.R
 export function SectionTitle({ children, hint }: { children: React.ReactNode; hint?: string }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-3">
-      <h2 className="text-lg font-semibold text-stone-900">{children}</h2>
-      {hint && <span className="text-sm text-stone-500">{hint}</span>}
+      <h2 className="text-lg font-semibold text-ink">{children}</h2>
+      {hint && <span className="text-sm text-subtle">{hint}</span>}
     </div>
   );
 }
@@ -76,10 +76,10 @@ export function SectionTitle({ children, hint }: { children: React.ReactNode; hi
 // ---------- Hinweise ----------
 
 const ALERT_TONES = {
-  info: "border-sky-200 bg-sky-50 text-sky-950",
-  success: "border-emerald-200 bg-emerald-50 text-emerald-950",
-  warning: "border-amber-300 bg-amber-50 text-amber-950",
-  error: "border-rose-200 bg-rose-50 text-rose-950",
+  info: "border-sky-400/30 bg-sky-400/10 text-sky-100",
+  success: "border-emerald-400/30 bg-emerald-400/10 text-emerald-100",
+  warning: "border-gold/40 bg-gold/10 text-amber-50",
+  error: "border-rose-400/40 bg-rose-400/10 text-rose-100",
 } as const;
 
 export type AlertTone = keyof typeof ALERT_TONES;
@@ -113,28 +113,28 @@ export function Alert({
 export const STATUS_META: Record<BookingStatus, { label: string; badge: string; dot: string }> = {
   REQUESTED: {
     label: "Angefragt",
-    badge: "bg-amber-100 text-amber-900 ring-amber-300",
-    dot: "bg-amber-400",
+    badge: "bg-gold/15 text-gold-light ring-gold/40",
+    dot: "bg-gold",
   },
   CONFIRMED: {
     label: "Bestätigt",
-    badge: "bg-emerald-100 text-emerald-900 ring-emerald-300",
-    dot: "bg-emerald-500",
+    badge: "bg-emerald-400/15 text-emerald-300 ring-emerald-400/30",
+    dot: "bg-emerald-400",
   },
   PROPOSED: {
     label: "Vorschlag gesendet",
-    badge: "bg-sky-100 text-sky-900 ring-sky-300",
-    dot: "bg-sky-500",
+    badge: "bg-sky-400/15 text-sky-300 ring-sky-400/30",
+    dot: "bg-sky-400",
   },
   DECLINED: {
     label: "Kunde wählt neu",
-    badge: "bg-violet-100 text-violet-900 ring-violet-300",
-    dot: "bg-violet-500",
+    badge: "bg-violet-400/15 text-violet-300 ring-violet-400/30",
+    dot: "bg-violet-400",
   },
   CANCELLED: {
     label: "Abgesagt",
-    badge: "bg-stone-100 text-stone-600 ring-stone-300",
-    dot: "bg-stone-400",
+    badge: "bg-raised text-subtle ring-line-strong",
+    dot: "bg-faint",
   },
 };
 
@@ -170,9 +170,9 @@ export function Field({
   const describedBy = error ? `${id}-fehler` : hint ? `${id}-hinweis` : undefined;
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-base font-medium text-stone-800">
+      <label htmlFor={id} className="block text-base font-medium text-ink">
         {label}
-        {!required && <span className="font-normal text-stone-500"> (freiwillig)</span>}
+        {!required && <span className="font-normal text-subtle"> (freiwillig)</span>}
       </label>
       <input
         id={id}
@@ -180,19 +180,19 @@ export function Field({
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`block h-14 w-full rounded-2xl border bg-white px-4 text-lg text-stone-900 shadow-sm placeholder:text-stone-400 focus:ring-2 focus:outline-none ${
+        className={`block h-14 w-full rounded-2xl border bg-raised px-4 text-lg text-ink placeholder:text-faint focus:ring-2 focus:outline-none ${
           error
-            ? "border-rose-400 focus:border-rose-500 focus:ring-rose-200"
-            : "border-stone-300 focus:border-stone-900 focus:ring-stone-200"
+            ? "border-rose-400 focus:border-rose-400 focus:ring-rose-400/30"
+            : "border-line-strong focus:border-gold focus:ring-gold/30"
         }`}
         {...input}
       />
       {error ? (
-        <p id={`${id}-fehler`} className="text-base text-rose-700">
+        <p id={`${id}-fehler`} className="text-base text-rose-300">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hinweis`} className="text-sm text-stone-500">
+        <p id={`${id}-hinweis`} className="text-sm text-subtle">
           {hint}
         </p>
       ) : null}
@@ -214,10 +214,10 @@ export function SelectionBar({
   return (
     <>
       <div className="h-28" aria-hidden="true" />
-      <div className="action-bar border-t border-stone-200 bg-white/95 px-4 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur">
+      <div className="action-bar border-t border-line bg-page/95 px-4 shadow-[0_-8px_24px_rgba(0,0,0,0.5)] backdrop-blur">
         <div className="mx-auto flex max-w-md items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-sm text-stone-500">{caption}</p>
+            <p className="text-sm text-subtle">{caption}</p>
             <p className="truncate text-lg font-semibold">{label}</p>
           </div>
           {children}

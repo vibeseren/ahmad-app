@@ -18,7 +18,7 @@ export default function AvailabilityPage({ searchParams }: Props) {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold">Arbeitszeiten</h1>
-        <p className="mt-1 text-base text-stone-600">
+        <p className="mt-1 text-base text-muted">
           Wann arbeitest du? Daraus entstehen automatisch Termine à {SLOT_MINUTES} Minuten.
         </p>
       </div>

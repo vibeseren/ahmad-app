@@ -126,9 +126,9 @@ export function AvailabilityEditor({
       )}
 
       {/* Schnell ausfüllen */}
-      <section className="rounded-3xl border border-stone-200 bg-white p-4 shadow-sm">
+      <section className="rounded-3xl border border-line bg-card p-4">
         <h2 className="text-lg font-semibold">Schnell ausfüllen</h2>
-        <p className="mt-0.5 text-base text-stone-600">Tage antippen, Uhrzeit wählen, übernehmen.</p>
+        <p className="mt-0.5 text-base text-muted">Tage antippen, Uhrzeit wählen, übernehmen.</p>
         <div className="mt-3 grid grid-cols-7 gap-1" role="group" aria-label="Tage">
           {WEEKDAYS.map((label, i) => (
             <button
@@ -137,7 +137,7 @@ export function AvailabilityEditor({
               aria-pressed={quickDays[i]}
               onClick={() => setQuickDays(quickDays.map((v, j) => (j === i ? !v : v)))}
               className={`h-12 rounded-xl text-base font-semibold ${
-                quickDays[i] ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-600"
+                quickDays[i] ? "bg-gold text-on-gold" : "bg-raised text-muted"
               }`}
             >
               {label}
@@ -152,7 +152,7 @@ export function AvailabilityEditor({
           Für die gewählten Tage übernehmen
         </button>
         {!weekIsEmpty && (
-          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-stone-100 pt-3">
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-3">
             <button type="button" onClick={copyPrevious} disabled={!hasPrevious} className={buttonClass("ghost")}>
               Wie letzte Woche
             </button>
@@ -172,10 +172,10 @@ export function AvailabilityEditor({
         {days.map((day, dayIndex) => {
           const { count, invalid } = preview(day.ranges);
           return (
-            <section key={day.date} className="rounded-3xl border border-stone-200 bg-white p-4 shadow-sm">
+            <section key={day.date} className="rounded-3xl border border-line bg-card p-4">
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="text-lg font-semibold">{day.label}</h3>
-                <span className="text-base text-stone-500">
+                <span className="text-base text-subtle">
                   {day.ranges.length === 0
                     ? "frei (geschlossen)"
                     : invalid
@@ -184,7 +184,7 @@ export function AvailabilityEditor({
                 </span>
               </div>
               {day.bookingCount > 0 && (
-                <p className="mt-1 text-sm font-medium text-amber-700">
+                <p className="mt-1 text-sm font-medium text-gold-light">
                   {day.bookingCount} {day.bookingCount === 1 ? "Buchung" : "Buchungen"} an diesem Tag
                 </p>
               )}
@@ -219,7 +219,7 @@ export function AvailabilityEditor({
               <button
                 type="button"
                 onClick={() => setRanges(dayIndex, [...day.ranges, nextRange(day.ranges)])}
-                className="mt-2 inline-flex h-11 items-center gap-1.5 text-base font-medium text-stone-700"
+                className="mt-2 inline-flex h-11 items-center gap-1.5 text-base font-medium text-gold"
               >
                 <PlusIcon className="size-5" /> {day.ranges.length === 0 ? "Arbeitszeit eintragen" : "Weitere Zeit (z. B. nach Pause)"}
               </button>
@@ -230,7 +230,7 @@ export function AvailabilityEditor({
 
       {/* Speichern */}
       <div className="h-24" aria-hidden="true" />
-      <div className="action-bar border-t border-stone-200 bg-white/95 px-4 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur">
+      <div className="action-bar border-t border-line bg-page/95 px-4 shadow-[0_-8px_24px_rgba(0,0,0,0.5)] backdrop-blur">
         <div className="mx-auto max-h-[60vh] max-w-md space-y-3 overflow-y-auto">
           {status.kind === "error" && <Alert tone="error" title={status.message} />}
           {status.kind === "saved" && <Alert tone="success" title="Gespeichert." />}
@@ -281,12 +281,12 @@ function TimeSelect({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="flex flex-col gap-1 text-sm font-medium text-stone-600">
+    <label className="flex flex-col gap-1 text-sm font-medium text-muted">
       {label}
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 w-full rounded-xl border border-stone-300 bg-white px-3 text-lg text-stone-900 tabular-nums focus:border-stone-900 focus:ring-2 focus:ring-stone-200 focus:outline-none"
+        className="h-12 w-full rounded-xl border border-line-strong bg-raised px-3 text-lg text-ink tabular-nums focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none"
       >
         {!TIME_OPTIONS.includes(value) && <option value={value}>{value}</option>}
         {TIME_OPTIONS.map((t) => (

@@ -109,6 +109,11 @@ In [`src/lib/config.ts`](src/lib/config.ts):
 | `BOOKING_LIMIT_PER_HOUR` | 10 | Spam-Schutz: Anfragen pro Gerät/IP und Stunde |
 | `DATA_RETENTION_DAYS` | 90 | Danach werden alte Buchungen gelöscht |
 
+**Logo und Farben:** Das runde Logo liegt in `src/assets/logo.webp` (quadratisch, außen
+transparent). Nach dem Austauschen `npm run logo` ausführen – das erzeugt App-Symbole,
+das Vorschaubild für geteilte Links und das Logo im PDF-Aushang neu. Die Farben (Schwarz
+und Gold aus dem Logo) stehen zentral in `src/app/globals.css` (`--color-…`).
+
 ## Für Entwickler
 
 ```bash
@@ -127,6 +132,7 @@ dem eigenen Handy im selben WLAN die „Network“-Adresse öffnen, die `npm run
 | `npm run db:migrate` | Migrationen anwenden (lokal; online automatisch beim Build) |
 | `npm run db:new-migration -- name` | Nach Änderung an `prisma/schema.prisma`: neue Migration |
 | `npm run hash-password -- "…"` | Passwort-Hash für `ADMIN_PASSWORD_HASH` (sicherer als `ADMIN_PASSWORD`) |
+| `npm run logo` | Nach Austausch von `src/assets/logo.webp`: Symbole und Vorschaubilder neu erzeugen |
 
 **Technik:** Next.js 16 (App Router, Server Actions), TypeScript, Prisma 7 mit SQLite
 (lokal Datei, online Turso), Tailwind CSS 4, Luxon (Europe/Berlin), Zod, jose

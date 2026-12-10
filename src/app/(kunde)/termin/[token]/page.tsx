@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { ConfirmSubmit, CopyLink, FlashNotice, ShareLink, SubmitButton } from "@/components/client";
 import { DayPicker } from "@/components/DayPicker";
 import { CalendarIcon, CheckIcon, ClockIcon } from "@/components/icons";
+import { CustomerPage } from "@/components/ShopHeader";
 import { CardSkeleton } from "@/components/Skeleton";
 import { Alert, Card, SelectionBar, buttonClass } from "@/components/ui";
 import { BOOKING_ERROR_MESSAGES, getBookingByToken } from "@/lib/bookings";
@@ -35,9 +36,11 @@ type Props = PageProps<"/termin/[token]">;
 
 export default function BookingStatusPage({ params, searchParams }: Props) {
   return (
-    <Suspense fallback={<CardSkeleton />}>
-      <BookingStatus params={params} searchParams={searchParams} />
-    </Suspense>
+    <CustomerPage>
+      <Suspense fallback={<CardSkeleton />}>
+        <BookingStatus params={params} searchParams={searchParams} />
+      </Suspense>
+    </CustomerPage>
   );
 }
 
@@ -45,27 +48,27 @@ const HEADLINES = {
   REQUESTED: {
     title: "Anfrage gesendet",
     text: "Wir bestätigen deinen Termin so schnell wie möglich. Schau einfach später wieder hier vorbei.",
-    tone: "bg-amber-100 text-amber-950",
+    tone: "bg-gold/15 text-amber-50",
   },
   CONFIRMED: {
     title: "Termin bestätigt",
     text: "Dein Termin steht fest. Wir freuen uns auf dich!",
-    tone: "bg-emerald-100 text-emerald-950",
+    tone: "bg-emerald-400/15 text-emerald-50",
   },
   PROPOSED: {
     title: "Neuer Terminvorschlag",
     text: "Deine Wunschzeit passt leider nicht. Wir haben dir einen anderen Termin reserviert.",
-    tone: "bg-sky-100 text-sky-950",
+    tone: "bg-sky-400/15 text-sky-50",
   },
   DECLINED: {
     title: "Bitte wähle einen neuen Termin",
     text: "Such dir unten einfach eine freie Uhrzeit aus.",
-    tone: "bg-violet-100 text-violet-950",
+    tone: "bg-violet-400/15 text-violet-50",
   },
   CANCELLED: {
     title: "Termin abgesagt",
     text: "Dieser Termin findet nicht statt. Du kannst jederzeit einen neuen Termin buchen.",
-    tone: "bg-stone-200 text-stone-800",
+    tone: "bg-raised text-muted",
   },
 } as const;
 
@@ -97,7 +100,7 @@ async function BookingStatus({ params, searchParams }: Props) {
 
         <div className="space-y-4 p-5">
           {booking.status === "PROPOSED" && booking.originalSlotStart && (
-            <p className="text-base text-stone-600">
+            <p className="text-base text-muted">
               Deine Wunschzeit:{" "}
               <span className="line-through">{formatSlotShort(booking.originalSlotStart)} Uhr</span>
             </p>
@@ -111,8 +114,8 @@ async function BookingStatus({ params, searchParams }: Props) {
             />
           )}
 
-          <p className="text-base text-stone-600">
-            Name: <span className="font-medium text-stone-900">{booking.name}</span>
+          <p className="text-base text-muted">
+            Name: <span className="font-medium text-ink">{booking.name}</span>
           </p>
 
           {booking.status === "PROPOSED" && !isPast && (
@@ -152,7 +155,7 @@ async function BookingStatus({ params, searchParams }: Props) {
       {booking.status !== "CANCELLED" && !isPast && (
         <Card className="space-y-3 p-5">
           <h2 className="text-lg font-semibold">Diese Seite merken</h2>
-          <p className="text-base text-stone-600">
+          <p className="text-base text-muted">
             Über diesen Link siehst du jederzeit, ob dein Termin bestätigt ist. Leg ihn am besten
             als Lesezeichen an oder schick ihn dir selbst.
           </p>
@@ -180,14 +183,14 @@ async function BookingStatus({ params, searchParams }: Props) {
 
 function SlotInfo({ slot, label, muted }: { slot: SlotKey; label: string; muted?: boolean }) {
   return (
-    <div className={`rounded-2xl border border-stone-200 p-4 ${muted ? "opacity-60" : ""}`}>
-      <p className="text-sm font-semibold tracking-wide text-stone-500 uppercase">{label}</p>
+    <div className={`rounded-2xl border border-line p-4 ${muted ? "opacity-60" : ""}`}>
+      <p className="text-sm font-semibold tracking-wide text-subtle uppercase">{label}</p>
       <p className="mt-2 flex items-center gap-2.5 text-xl font-semibold">
-        <CalendarIcon className="size-5 text-stone-500" />
+        <CalendarIcon className="size-5 text-subtle" />
         {formatDayLong(slotDate(slot))}
       </p>
       <p className="mt-1 flex items-center gap-2.5 text-xl font-semibold">
-        <ClockIcon className="size-5 text-stone-500" />
+        <ClockIcon className="size-5 text-subtle" />
         {formatSlotTime(slot)} Uhr
       </p>
     </div>

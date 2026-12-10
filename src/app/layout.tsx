@@ -1,17 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import { SHOP_NAME } from "@/lib/config";
+import { getBaseUrl } from "@/lib/url";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: { default: `${SHOP_NAME} – Termin buchen`, template: `%s · ${SHOP_NAME}` },
-  description: `Freie Termine bei ${SHOP_NAME} ansehen und direkt online buchen.`,
-  // "Zum Home-Bildschirm hinzufügen" öffnet die App wie eine richtige App (iPhone).
-  appleWebApp: { capable: true, title: SHOP_NAME, statusBarStyle: "default" },
-  formatDetection: { telephone: false },
-};
+const TITLE = `${SHOP_NAME} – Termin buchen`;
+const DESCRIPTION = `Freie Termine bei ${SHOP_NAME} ansehen und direkt online buchen.`;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    // Absolute Adresse für das Vorschaubild (opengraph-image.jpg), z. B. in WhatsApp
+    metadataBase: new URL(await getBaseUrl()),
+    title: { default: TITLE, template: `%s · ${SHOP_NAME}` },
+    description: DESCRIPTION,
+    openGraph: { title: TITLE, description: DESCRIPTION, siteName: SHOP_NAME, locale: "de_DE", type: "website" },
+    // "Zum Home-Bildschirm hinzufügen" öffnet die App wie eine richtige App (iPhone).
+    appleWebApp: { capable: true, title: SHOP_NAME, statusBarStyle: "black-translucent" },
+    formatDetection: { telephone: false },
+  };
+}
 
 export const viewport: Viewport = {
-  themeColor: "#1c1917",
+  themeColor: "#0f0d0b",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   // Inhalt bis unter Notch/Home-Indikator; Abstände über env(safe-area-inset-*)

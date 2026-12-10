@@ -95,7 +95,7 @@ export function BookingForm({ slot, backHref }: { slot: string; backHref: string
         Termin anfragen
       </SubmitButton>
 
-      <p className="text-sm leading-relaxed text-stone-500">
+      <p className="text-sm leading-relaxed text-subtle">
         Wir speichern nur diese Angaben, um deinen Termin zu verwalten. Andere Kunden sehen deinen
         Namen nicht. Dein Handy merkt sich die Angaben für die nächste Buchung.
       </p>

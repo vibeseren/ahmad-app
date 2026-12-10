@@ -34,7 +34,7 @@ async function Propose({ params, searchParams }: Props) {
 
   const detailHref = `/admin/buchung/${booking.id}`;
   const back = (
-    <Link href={detailHref} className="inline-flex items-center gap-1 text-base text-stone-600">
+    <Link href={detailHref} className="inline-flex items-center gap-1 text-base text-muted">
       <ChevronLeftIcon className="size-5" /> Zurück
     </Link>
   );
@@ -69,7 +69,7 @@ async function Propose({ params, searchParams }: Props) {
       {back}
       <div>
         <h1 className="text-2xl font-bold">Anderen Termin vorschlagen</h1>
-        <p className="mt-1 text-base text-stone-600">
+        <p className="mt-1 text-base text-muted">
           Tippe auf eine freie Uhrzeit. Der Kunde sieht den Vorschlag über seinen Link und kann ihn
           annehmen oder ablehnen.
         </p>
@@ -77,7 +77,7 @@ async function Propose({ params, searchParams }: Props) {
 
       <Card className="p-4">
         <p className="text-lg font-semibold">{booking.name}</p>
-        <p className="text-base text-stone-600">Bisher: {formatSlotShort(booking.slotStart)} Uhr</p>
+        <p className="text-base text-muted">Bisher: {formatSlotShort(booking.slotStart)} Uhr</p>
       </Card>
 
       {notice && <FlashNotice tone={notice.tone} text={notice.text} />}

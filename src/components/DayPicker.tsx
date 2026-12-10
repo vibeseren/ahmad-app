@@ -34,7 +34,7 @@ export function DayPicker({
 }: Props) {
   if (days.length === 0 || !selected) {
     return (
-      <p className="rounded-3xl border border-dashed border-stone-300 bg-white px-5 py-10 text-center text-lg text-stone-600">
+      <p className="rounded-3xl border border-dashed border-line-strong bg-card px-5 py-10 text-center text-lg text-muted">
         Gerade sind keine Termine frei.
         <br />
         Schau bald wieder vorbei!
@@ -62,10 +62,10 @@ export function DayPicker({
                   aria-label={`${formatDayLong(day.date)}: ${full ? "ausgebucht" : `${day.freeCount} frei`}`}
                   className={`flex h-24 w-[4.5rem] flex-col items-center justify-center rounded-2xl border text-center transition-colors ${
                     active
-                      ? "border-stone-900 bg-stone-900 text-white"
+                      ? "border-gold bg-gold text-on-gold"
                       : full
-                        ? "border-stone-200 bg-stone-100 text-stone-400"
-                        : "border-stone-300 bg-white text-stone-900 active:bg-stone-100"
+                        ? "border-transparent bg-raised/50 text-faint"
+                        : "border-line-strong bg-card text-ink active:bg-raised"
                   }`}
                 >
                   <span className="text-xs font-semibold uppercase">
@@ -77,7 +77,7 @@ export function DayPicker({
                   <span className="text-xs">{date.toFormat("LLL")}</span>
                   <span
                     className={`mt-0.5 text-[11px] font-medium ${
-                      active ? "text-stone-300" : full ? "text-stone-400" : "text-emerald-700"
+                      active ? "text-on-gold/70" : full ? "text-faint" : "text-emerald-400"
                     }`}
                   >
                     {full ? "voll" : `${day.freeCount} frei`}
@@ -94,10 +94,10 @@ export function DayPicker({
         <StepTitle step={numbered ? 2 : undefined}>
           <span id="schritt-zeit">Uhrzeit wählen</span>
         </StepTitle>
-        <p className="-mt-1 mb-3 text-base text-stone-600">{formatDayLong(selected.date)}</p>
+        <p className="-mt-1 mb-3 text-base text-muted">{formatDayLong(selected.date)}</p>
 
         {selected.freeCount === 0 && (
-          <p className="mb-3 rounded-2xl bg-stone-100 px-4 py-3 text-base text-stone-700">
+          <p className="mb-3 rounded-2xl bg-raised px-4 py-3 text-base text-muted">
             An diesem Tag ist alles ausgebucht. Bitte wähle oben einen anderen Tag.
           </p>
         )}
@@ -113,7 +113,7 @@ export function DayPicker({
                   <span
                     aria-disabled="true"
                     className={`flex h-16 flex-col items-center justify-center rounded-2xl ${
-                      isCurrent ? "bg-amber-50 text-amber-800 ring-1 ring-amber-300" : "bg-stone-100 text-stone-400"
+                      isCurrent ? "bg-gold/10 text-gold-light ring-1 ring-gold/40" : "bg-raised/50 text-faint"
                     }`}
                   >
                     <span className="text-lg font-semibold line-through decoration-1">{time}</span>
@@ -132,12 +132,12 @@ export function DayPicker({
                   aria-current={isSelected ? "true" : undefined}
                   className={`flex h-16 flex-col items-center justify-center rounded-2xl border-2 transition-colors ${
                     isSelected
-                      ? "border-stone-900 bg-stone-900 text-white"
-                      : "border-stone-300 bg-white text-stone-900 active:border-stone-900 active:bg-stone-50"
+                      ? "border-gold bg-gold text-on-gold"
+                      : "border-line-strong bg-card text-ink active:border-gold active:bg-raised"
                   }`}
                 >
                   <span className="text-lg font-bold tabular-nums">{time}</span>
-                  <span className={`text-xs font-medium ${isSelected ? "text-stone-300" : "text-emerald-700"}`}>
+                  <span className={`text-xs font-medium ${isSelected ? "text-on-gold/70" : "text-emerald-400"}`}>
                     {isSelected ? "Gewählt" : "Frei"}
                   </span>
                 </Link>

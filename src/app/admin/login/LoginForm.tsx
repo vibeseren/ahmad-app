@@ -22,7 +22,7 @@ export function LoginForm({ next }: { next: string }) {
       <SubmitButton size="lg" className="w-full" pendingText="Anmelden …">
         Anmelden
       </SubmitButton>
-      <p className="text-center text-sm text-stone-500">Du bleibst 30 Tage angemeldet.</p>
+      <p className="text-center text-sm text-subtle">Du bleibst 30 Tage angemeldet.</p>
     </form>
   );
 }
