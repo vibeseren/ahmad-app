@@ -1,0 +1,11 @@
+# Netlify (kostenloser Plan): baut die App bei jeder Änderung auf GitHub neu.
+# Vor dem Build werden neue Datenbank-Migrationen auf Turso angewendet.
+# Benötigte Umgebungsvariablen (Netlify > Project configuration > Environment variables):
+#   TURSO_DATABASE_URL, TURSO_AUTH_TOKEN, SESSION_SECRET, ADMIN_PASSWORD (oder ADMIN_PASSWORD_HASH)
+
+[build]
+  command = "npm run db:migrate && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
