@@ -1,0 +1,61 @@
+// Datenmodell der Terminbuchung (Datenbank: SQLite, online bei Turso).
+// Änderungen am Schema brauchen eine neue Datei in migrations/ (siehe README).
+//
+// Zeiten werden als Ortszeit Europe/Berlin im Format "YYYY-MM-DDTHH:mm"
+// gespeichert (z. B. "2026-11-02T16:00"). Der Salon hat genau einen Standort,
+// daher ist die Ortszeit eindeutig, sortierbar und frei von UTC-Umrechnungen.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+/// Ein Zeitraum, in dem gearbeitet wird (z. B. Mo 02.11. 08:00–17:00).
+/// Pro Tag sind mehrere Zeiträume möglich (z. B. mit Mittagspause).
+/// Die buchbaren Slots werden daraus berechnet.
+model AvailabilityWindow {
+  id        String   @id @default(cuid())
+  date      String // "YYYY-MM-DD"
+  startMin  Int // Minuten ab Mitternacht, z. B. 480 = 08:00
+  endMin    Int
+  createdAt DateTime @default(now())
+
+  @@index([date])
+}
+
+enum BookingStatus {
+  REQUESTED // Kunde hat angefragt, Slot ist reserviert
+  CONFIRMED // Termin bestätigt
+  PROPOSED // Anderer Slot vorgeschlagen, für den Kunden reserviert
+  DECLINED // Kunde hat den Vorschlag abgelehnt und wählt neu (kein Slot reserviert)
+  CANCELLED // Abgesagt (vom Kunden oder vom Admin)
+}
+
+model Booking {
+  id                String        @id @default(cuid())
+  /// Geheimer Zugriffsschlüssel für den persönlichen Link /termin/<token>
+  token             String        @unique
+  name              String
+  phone             String?
+  email             String?
+  status            BookingStatus @default(REQUESTED)
+  /// Aktueller Slot der Buchung (angefragt, bestätigt oder vorgeschlagen)
+  slotStart         String
+  /// Gleich slotStart, solange die Buchung den Slot belegt, sonst NULL.
+  /// Der UNIQUE-Index schließt Doppelbuchungen auf Datenbankebene aus –
+  /// auch bei gleichzeitigen Anfragen.
+  heldSlot          String?       @unique
+  /// Ursprünglich angefragter Slot, wenn ein anderer vorgeschlagen wurde
+  originalSlotStart String?
+  /// "CUSTOMER" oder "ADMIN", wenn abgesagt
+  cancelledBy       String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([slotStart])
+  @@index([status])
+}
